@@ -1,5 +1,7 @@
 // Lobby replies (festo's layout). Every version uses entry / refresh / report; festo also uses check.
 
+declare const BigInt: any; // CORE typecheck targets es2017
+
 export const Check = (req, reqData, send) => {
 const { data } = reqData;
 const enter = $(data).content("enter");
