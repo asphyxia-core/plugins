@@ -3,6 +3,7 @@ import { Prop } from "./prop";
 import { Qubell } from "./qubell";
 import { Clan } from "./clan";
 import { Festo } from "./festo";
+import { Ave2 } from "./ave2";
 
 /**
  * Supported game versions, oldest first. Each one owns its routes, so a
@@ -10,7 +11,7 @@ import { Festo } from "./festo";
  *
  * To add a version, copy the closest module, change what differs, and list it here.
  */
-export const VERSIONS: GameVersion[] = [Prop, Qubell, Clan, Festo];
+export const VERSIONS: GameVersion[] = [Prop, Qubell, Clan, Festo, Ave2];
 
 /**
  * The version a cabinet runs, from the date in its model string. A model

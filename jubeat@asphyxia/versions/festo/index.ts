@@ -5,7 +5,7 @@ import { saveProfile } from "./save";
 import { shopInfo } from "./shopinfo";
 
 /** festo and later. Model strings without a date are answered as festo too. */
-const version: VersionInfo = { id: 10, name: "festo", from: 2018090000, until: Infinity };
+const version: VersionInfo = { id: 10, name: "festo", from: 2018090000, until: 2023090000 };
 
 export const Festo: GameVersion = {
   ...version,

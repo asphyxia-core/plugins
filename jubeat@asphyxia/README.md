@@ -8,6 +8,7 @@ Jubeat Plugin for Asphyxia Core
 - Qubell (tested with L44:J:B:A:2017062001)
 - clan (answered with Qubell's handlers, untested)
 - Festo
+- beyond the Ave. (experimental, tested with L44:J:F:A:2025020500)
 
 Scores are shared by every version (a version only sees the songs and charts it has). The jubeat ID and name
 are shared; each version keeps its own settings, items and progress.
@@ -41,6 +42,21 @@ are shared; each version keeps its own settings, items and progress.
     - Builds older than prop are now refused instead of being answered as Qubell
     - All secret songs are unlocked on prop and Qubell
     - The WebUI profile pages still only show festo data
+
+- V2.3.0 (2026/12/14)
+    - Add jubeat beyond the Ave. support (experimental) in `versions/ave2/`, for model dates 2023090000 and later
+        - Routes all `_ave2` methods (`shopinfo_ave2`, `gametop_ave2`, `gameend_ave2`, `demodata_ave2`, `lobby_ave2`,
+          `recommend_ave2`, `lab_ave2`, `jbox_ave2`, `logger_ave2`, `eaapp`)
+        - Profile reuses festo's layout and adds the settings values beyond the Ave. reads
+          (`target_type`, `judge_disp`, `random_option`)
+        - Adds a placeholder LIGHT CHAT character (definitions in `data/info/lightchat`, progress in
+          `player/lightchat`); without it the game crashes before song select on card play
+        - Replies for hit chart, song recommendations and event set/get in the layout the game reads;
+          empty replies made the game fail or crash
+        - Short request/reply logging for every `_ave2` profile call
+        - Score saving (`gameend_ave2.regist`) still uses festo's handler
+    - festo now only answers model dates before 2023090000
+    - Fix TypeScript error on `BigInt` in `handlers/lobby.ts` (CORE type-checks against es2017)
 
 # TODO
 
