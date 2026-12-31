@@ -1,0 +1,30 @@
+name: Asphyxia plugin load
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-load:
+    name: Plugin load (${{ matrix.mode }})
+    runs-on: windows-latest
+    timeout-minutes: 10
+    # report existing dev-mode type errors without blocking normal-mode CI
+    continue-on-error: ${{ matrix.mode == 'dev' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [normal, dev]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Verify that every plugin registers
+        run: node .\.github\scripts\test-plugin-load.mts ${{ matrix.mode }}
